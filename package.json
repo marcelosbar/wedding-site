@@ -17,22 +17,23 @@
     "test:integration": "npx firebase emulators:exec --only firestore \"npx vitest run --config vitest.integration.config.js\""
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^5.0.1",
-    "@vitest/coverage-v8": "^4.1.8",
-    "concurrently": "^10.0.3",
-    "firebase-tools": "^15.24.0",
-    "jsdom": "^29.1.1",
-    "vite": "^8.1.4",
-    "vitest": "^4.1.8"
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "firebase-tools": "^16.0.1",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
-    "firebase": "^12.16.0",
+    "firebase": "^13.5.1",
     "qrcode": "^1.5.4"
   },
   "pnpm": {
     "//": "Security overrides for transitive deps that upstream hasn't updated yet. Remove each entry once `pnpm why <pkg>` no longer shows vulnerable versions without it.",
     "overrides": {
-      "uuid": ">=11.1.1"
+      "faye-websocket": ">=0.12.0",
+      "protobufjs": "^7.6.6"
     }
   }
 }

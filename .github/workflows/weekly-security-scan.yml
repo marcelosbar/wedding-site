@@ -21,25 +21,31 @@ jobs:
     name: Scan target URL
     steps:
       - name: Checkout Code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # Full history required for TruffleHog
 
       - name: TruffleHog Full History Scan
-        uses: trufflesecurity/trufflehog@27b0417c16317ca9a472a9a8092acce143b49c55 # v3.95.9
+        uses: trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821 # v3.100.2
         with:
           extra_args: --only-verified
 
       - name: Install pnpm
-        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: 'pnpm'
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Snyk Weekly Dependency Scan
-        uses: snyk/actions/node@8e119fbb6c251787721d34ba683ed48eba792766 # master @ 2026-05-27
+        uses: snyk/actions/node@11b673cfb4b0dc0d860a1323caa199d54950dcce # master @ 2026-10-07
         continue-on-error: true # Report only — do not block the ZAP scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
@@ -47,7 +53,7 @@ jobs:
           args: --severity-threshold=high
 
       - name: Snyk Code Weekly Scan
-        uses: snyk/actions/node@8e119fbb6c251787721d34ba683ed48eba792766 # master @ 2026-05-27
+        uses: snyk/actions/node@11b673cfb4b0dc0d860a1323caa199d54950dcce # master @ 2026-10-07
         continue-on-error: true # Report only — catches new SAST rules published since last deploy
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}

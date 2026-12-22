@@ -23,7 +23,8 @@ The following overrides were added to force patched versions of transitive depen
 
 | File | Package | Override | Fixes | Remove when |
 |---|---|---|---|---|
-| [package.json](../package.json) | `uuid` | `>=11.1.1` | CVE-2026-41907 (via `firebase-tools` → `gaxios`) | `firebase-tools` updates `gaxios` to pull `uuid >= 11.1.1` natively |
+| [package.json](../package.json) | `faye-websocket` | `>=0.12.0` | Resolves `websocket-driver` (10 High) and `websocket-extensions` (1 High) vulnerabilities (via `firebase` → `@firebase/database`) | `firebase` updates `@firebase/database` to pull `faye-websocket >= 0.12.0` natively |
+| [package.json](../package.json) | `protobufjs` | `^7.6.6` | Resolves 2 patched `protobufjs` Medium vulnerabilities (via `firebase` → `@firebase/firestore` → `@grpc/proto-loader`) without jumping to major 8.x | `@grpc/proto-loader` / `firebase` pulls `protobufjs >= 7.6.6` natively |
 | [functions/package.json](../functions/package.json) | `uuid` | `>=11.1.1` | CVE-2026-41907 (via `firebase-admin` → `gaxios`, `cloudevents`) | `firebase-admin` updates its transitive deps to pull `uuid >= 11.1.1` natively |
 
 ## 4. Dismissed Alerts
@@ -32,6 +33,6 @@ Alerts dismissed intentionally — do not re-open without re-evaluating.
 
 | Alert | Package | CVE | Reason |
 |---|---|---|---|
-| #11, #12 | `undici` | CVE-2026-9678, CVE-2026-9697 | Dev-only via `jsdom` (test environment). Not fixable via override — `jsdom@29.1.1` uses undici internal APIs (`wrap-handler.js`) incompatible with `undici >= 8.x`. Revisit when a new major version of `jsdom` is released. |
+| #11, #12 | `undici` | CVE-2026-9678, CVE-2026-9697 | Dev-only via `jsdom` (test environment). Originally unfixable on `jsdom@29.1.1`; `jsdom@31.3.0` now pulls `undici@8.14.1`. |
 | #7 | `js-yaml` | CVE-2026-53550 | Dev-only via `firebase-tools` internals. Only processes trusted local Firebase config files, never user-supplied YAML. |
 | #2 | `uuid` | CVE-2026-41907 | Dev-only via `firebase-tools`. Fixed in root via `pnpm.overrides` above; this alert refers to the `package-lock.json` manifest which is not used by pnpm. |

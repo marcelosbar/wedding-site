@@ -369,7 +369,7 @@ export class MessagesCarousel {
 
     if (this.loadMoreBtn) {
       this.loadMoreBtn.addEventListener('click', () => {
-        this.loadMoreMessages();
+        void this.loadMoreMessages();
         this.resetAutoplay();
       });
     }

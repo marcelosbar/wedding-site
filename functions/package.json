@@ -21,6 +21,7 @@
   "pnpm": {
     "//": "Security overrides for transitive deps that upstream hasn't updated yet. Remove each entry once `pnpm why <pkg>` no longer shows vulnerable versions without it.",
     "overrides": {
+      "@fastify/busboy": "^3.2.7",
       "@grpc/grpc-js": "^1.14.5",
       "body-parser": "^2.4.0",
       "fast-uri": "^3.1.9",

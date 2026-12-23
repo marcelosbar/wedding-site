@@ -422,4 +422,8 @@ describe('Cart', () => {
       expect(localStorage.getItem('wedding_message_public')).toBe('true');
     }
   });
+
+  it('should render gracefully when cart DOM elements are absent (read-only mode)', () => {
+    expect(() => new Cart({ cartItemsContainer: null })).not.toThrow();
+  });
 });

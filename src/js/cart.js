@@ -227,6 +227,7 @@ export class Cart {
   }
 
   renderCart() {
+    if (!this.cartItemsContainer) return;
     this.cartItemsContainer.innerHTML = '';
     let total = 0;
 

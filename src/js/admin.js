@@ -7,7 +7,6 @@ import {
 } from './firebase.js';
 import {
   doc,
-  updateDoc,
   collection,
   getDoc,
   where,
@@ -22,7 +21,7 @@ import {
   setPersistence,
   browserSessionPersistence
 } from 'firebase/auth';
-import { escapeHTML, showConfirm, showAlert } from './utils.js';
+import { escapeHTML, showAlert } from './utils.js';
 
 class AdminApp {
   loggedIn = false;
@@ -212,7 +211,7 @@ class AdminApp {
       });
     } catch (e) {
       console.warn("Firebase not initialized yet.", e);
-      this.tableBody.innerHTML = `<tr><td colspan="6" class="u-text-center">Firebase não configurado. Adicione a config em firebase.js</td></tr>`;
+      this.tableBody.innerHTML = `<tr><td colspan="5" class="u-text-center">Firebase não configurado. Adicione a config em firebase.js</td></tr>`;
     }
   }
 
@@ -350,7 +349,7 @@ class AdminApp {
   renderTable() {
     this.tableBody.innerHTML = '';
     if (this.transactions.length === 0) {
-      this.tableBody.innerHTML = `<tr><td colspan="6" class="u-text-center">Nenhuma transação encontrada.</td></tr>`;
+      this.tableBody.innerHTML = `<tr><td colspan="5" class="u-text-center">Nenhuma transação encontrada.</td></tr>`;
       return;
     }
 
@@ -402,59 +401,10 @@ class AdminApp {
         <td>${t.listChosen === 'Groom' ? 'Noivo' : 'Noiva'}</td>
         <td>${messageHTML}</td>
         <td><span class="status-badge ${statusClass}">${statusText}</span></td>
-        <td class="action-cell"></td>
       `;
-
-      const actionCell = tr.querySelector('.action-cell');
-      if (t.status === 'pending') {
-        const approveBtn = document.createElement('button');
-        approveBtn.className = 'btn btn-sm admin-btn-approve';
-        approveBtn.innerText = 'Aprovar';
-        approveBtn.addEventListener('click', () => this.updateStatus(t.id, 'approved'));
-
-        const rejectBtn = document.createElement('button');
-        rejectBtn.className = 'btn btn-sm admin-btn-reject';
-        rejectBtn.innerText = 'Rejeitar';
-        rejectBtn.addEventListener('click', () => this.updateStatus(t.id, 'rejected'));
-
-        actionCell.appendChild(approveBtn);
-        actionCell.appendChild(rejectBtn);
-      } else {
-        actionCell.innerText = '-';
-      }
 
       this.tableBody.appendChild(tr);
     });
-  }
-
-  async updateStatus(id, newStatus) {
-    const targetTx = this.transactions.find(t => t.id === id);
-    if (!targetTx) return;
-
-    const groupId = targetTx.groupId;
-    let txsToUpdate = [targetTx];
-    let confirmMsg = `Tem certeza que deseja marcar como ${newStatus === 'approved' ? 'Aprovado' : 'Rejeitado'}?`;
-
-    if (groupId) {
-      const grouped = this.transactions.filter(t => t.groupId === groupId && t.status !== newStatus);
-      if (grouped.length > 1) {
-        txsToUpdate = grouped;
-        confirmMsg = `Esta transação faz parte de uma contribuição conjunta. Tem certeza que deseja marcar as ${grouped.length} transações associadas como ${newStatus === 'approved' ? 'Aprovadas' : 'Rejeitadas'}?`;
-      }
-    }
-
-    if (await showConfirm(confirmMsg)) {
-      try {
-        const promises = txsToUpdate.map(t => {
-          const docRef = doc(db, "transactions", t.id);
-          return updateDoc(docRef, { status: newStatus });
-        });
-        await Promise.all(promises);
-      } catch (e) {
-        console.error("Erro ao atualizar status", e);
-        await showAlert("Erro ao atualizar. Verifique as regras do Firebase Firestore.");
-      }
-    }
   }
 }
 

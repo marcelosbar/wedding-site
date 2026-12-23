@@ -21,19 +21,16 @@ vi.mock('../src/js/firebase.js', () => {
 });
 
 const mockShowToast = vi.fn();
-const mockShowConfirm = vi.fn().mockResolvedValue(true);
 const mockShowAlert = vi.fn().mockResolvedValue();
 
 vi.mock('../src/js/utils.js', () => ({
   escapeHTML: (str) => str,
   showToast: mockShowToast,
-  showConfirm: mockShowConfirm,
   showAlert: mockShowAlert,
 }));
 
 vi.mock('firebase/firestore', () => ({
   doc: vi.fn(),
-  updateDoc: vi.fn(),
   collection: vi.fn(),
   getDoc: vi.fn(),
   where: vi.fn(),
@@ -65,7 +62,7 @@ const alertMock = vi.spyOn(globalThis, 'alert').mockImplementation(() => {});
 const confirmMock = vi.spyOn(globalThis, 'confirm').mockImplementation(() => true);
 
 // 2. Import elements
-import { getDoc, updateDoc, collection, where, orderBy, startAfter, limit } from 'firebase/firestore';
+import { getDoc, collection, where, orderBy, startAfter, limit } from 'firebase/firestore';
 import { signInWithPopup, signOut } from 'firebase/auth';
 import * as firebaseAuthMock from 'firebase/auth';
 
@@ -128,7 +125,6 @@ describe('AdminApp', () => {
     adminApp.transactions = [];
     adminApp.tableBody.innerHTML = '';
     vi.clearAllMocks();
-    mockShowConfirm.mockReset().mockResolvedValue(true);
     mockShowAlert.mockReset().mockResolvedValue();
   });
 
@@ -292,47 +288,15 @@ describe('AdminApp', () => {
     expect(adminApp.tableBody.innerHTML).toContain('Rejeitado');
   });
 
-  it('updateStatus should update doc if confirmed using custom confirm', async () => {
-    mockShowConfirm.mockResolvedValueOnce(true);
+  it('should render pending transactions without approve/reject actions in read-only mode', () => {
     adminApp.transactions = [
-      { id: '123', guestName: 'Alice', totalAmount: 100, listChosen: 'Groom', status: 'pending' }
+      { id: '123', guestName: 'Alice', totalAmount: 100, listChosen: 'Groom', status: 'pending', timestamp: '2026-01-01', message: 'Oi!', isPublic: true }
     ];
-    await adminApp.updateStatus('123', 'approved');
-    expect(mockShowConfirm).toHaveBeenCalled();
-    expect(updateDoc).toHaveBeenCalled();
-  });
-
-  it('updateStatus should NOT update doc if custom confirm returns false', async () => {
-    mockShowConfirm.mockResolvedValueOnce(false);
-    updateDoc.mockClear();
-    adminApp.transactions = [
-      { id: '123', guestName: 'Alice', totalAmount: 100, listChosen: 'Groom', status: 'pending' }
-    ];
-    await adminApp.updateStatus('123', 'approved');
-    expect(mockShowConfirm).toHaveBeenCalled();
-    expect(updateDoc).not.toHaveBeenCalled();
-  });
-
-  it('updateStatus should handle update errors with custom alert', async () => {
-    mockShowConfirm.mockResolvedValueOnce(true);
-    updateDoc.mockRejectedValueOnce(new Error('Failed'));
-    adminApp.transactions = [
-      { id: '123', guestName: 'Alice', totalAmount: 100, listChosen: 'Groom', status: 'pending' }
-    ];
-    await adminApp.updateStatus('123', 'approved');
-    expect(mockShowAlert).toHaveBeenCalledWith('Erro ao atualizar. Verifique as regras do Firebase Firestore.');
-  });
-
-  it('updateStatus should update all transactions sharing same groupId', async () => {
-    mockShowConfirm.mockResolvedValueOnce(true);
-    updateDoc.mockClear();
-    adminApp.transactions = [
-      { id: 't1', guestName: 'Bob', totalAmount: 120, listChosen: 'Groom', status: 'pending', groupId: 'group_test_123' },
-      { id: 't2', guestName: 'Bob', totalAmount: 80, listChosen: 'Bride', status: 'pending', groupId: 'group_test_123' }
-    ];
-    await adminApp.updateStatus('t1', 'approved');
-    expect(mockShowConfirm).toHaveBeenCalledWith(expect.stringContaining('contribuição conjunta'));
-    expect(updateDoc).toHaveBeenCalledTimes(2);
+    adminApp.renderTable();
+    const row = adminApp.tableBody.querySelector('tr');
+    expect(row.querySelectorAll('td')).toHaveLength(5);
+    expect(adminApp.tableBody.querySelector('.admin-btn-approve')).toBeNull();
+    expect(adminApp.tableBody.querySelector('.admin-btn-reject')).toBeNull();
   });
 
   it('should render configuration error when collection throws', () => {

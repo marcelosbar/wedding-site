@@ -27,9 +27,9 @@
           <li><a href="#hero">Início</a></li>
           <li><a href="#story">Nossa História</a></li>
           <li><a href="#details">O Casamento</a></li>
-          <li><a href="#competition">Lista de Casamento</a></li>
-          <li><a href="#rsvp">Presença</a></li>
-          <li><button id="nav-cart-link" class="u-hidden">Carrinho <span id="nav-cart-badge" class="cart-badge-nav">0</span></button></li>
+          <li><a href="#competition">A Competição</a></li>
+          <li><a href="#messages">Mensagens</a></li>
+          <li><a href="#rsvp">Agradecimento</a></li>
         </ul>
       </nav>
     </div>
@@ -78,11 +78,11 @@
           </div>
         </div>
         <div class="countdown-expired u-hidden" id="countdown-expired-msg">
-          ✨ O grande dia chegou! ✨
+          ✨ Obrigado por celebrarem o nosso amor! ✨
         </div>
       </div>
 
-      <a href="#competition" class="btn btn-primary btn-lg">Ver Lista de Presentes</a>
+      <a href="#messages" class="btn btn-primary btn-lg">Ver Mensagens dos Convidados</a>
       <div class="u-mt-2">
         <button id="view-art-btn" class="btn-link-art" aria-label="Ver ilustração de fundo sem textos">Ver ilustração de fundo</button>
       </div>
@@ -247,7 +247,7 @@
   <section id="competition" class="container">
     <h2 class="section-title">Lista de Casamento: A Competição</h2>
     <p class="story-content u-story-margin-2">
-      Ela sempre quis pé na areia e mar calmo; ele queria vento no rosto e loopings radicais. Unimos os dois desejos em uma lua de mel na França, mas quem decide os dias mais divertidos dessa viagem são vocês! Escolha seu time e contribua: cada R$ 1,00 equivale a 1 ponto na votação. E aí, quem vai ganhar?
+      Ela sempre quis pé na areia e mar calmo; ele queria vento no rosto e loopings radicais. Unimos os dois desejos em uma lua de mel na França, e vocês decidiram os dias mais divertidos dessa viagem! A competição foi encerrada — obrigado de coração a todos que participaram!
     </p>
 
     <div class="global-scoreboard-container">
@@ -279,7 +279,7 @@
           alt="Destino do Noivo" class="destination-image" loading="lazy" />
         <div class="destination-info">
           <h3>Time Noivo: Disney Paris</h3>
-          <p class="gifts-modal-teaser">Experiências mágicas para contribuir</p>
+          <p class="gifts-modal-teaser">Experiências mágicas na Disney Paris</p>
           <button class="btn btn-primary gifts-modal-btn" data-modal="groom-gifts-modal">
             Ver Lista de Presentes
           </button>
@@ -292,7 +292,7 @@
           alt="Destino da Noiva" class="destination-image" loading="lazy" />
         <div class="destination-info">
           <h3>Time Noiva: Cote D'Azur</h3>
-          <p class="gifts-modal-teaser">Experiências exclusivas para contribuir</p>
+          <p class="gifts-modal-teaser">Experiências exclusivas na Riviera Francesa</p>
           <button class="btn btn-secondary gifts-modal-btn" data-modal="bride-gifts-modal">
             Ver Lista de Presentes
           </button>
@@ -336,16 +336,12 @@
         <span class="rsvp-corner rsvp-corner-tr"></span>
         <span class="rsvp-corner rsvp-corner-bl"></span>
         <span class="rsvp-corner rsvp-corner-br"></span>
-        <p class="rsvp-script">Esperamos por você</p>
-        <h2 class="section-title">Confirme sua Presença</h2>
+        <p class="rsvp-script">Obrigado por fazer parte</p>
+        <h2 class="section-title">Nosso Muito Obrigado</h2>
         <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/arabesco-divisao.png" alt="" class="divider-arabesco" />
         <p class="u-lead-text">
-          Por favor, confirme sua presença e a dos seus acompanhantes através da nossa plataforma oficial.
+          Celebrar o nosso casamento ao lado de vocês foi o maior presente que poderíamos receber. Obrigado pelo carinho, pelas mensagens e por cada momento inesquecível!
         </p>
-        <!-- This link will be replaced with the actual Assessoria VIP link -->
-        <a href="https://assessoriavip.com.br/rsvpUnico/1320d240-eb04-11f0-8dd1-cd7cf344a339" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-          Confirmar Presença
-        </a>
       </div>
     </div>
   </section>
@@ -358,152 +354,6 @@
       <p class="footer-disclaimer">Este site é um projeto pessoal e estritamente não comercial para fins de celebração privada. Não possui afiliação, patrocínio ou associação com a The Walt Disney Company ou suas subsidiárias.</p>
     </div>
   </footer>
-
-  <!-- Cart / Checkout Modal Overlay -->
-  <div id="cart-overlay">
-    <div class="cart-modal">
-
-      <!-- Cart Items Section -->
-      <div id="cart-view">
-        <div class="cart-header">
-          <h3 id="cart-title" tabindex="-1">Sua Contribuição</h3>
-          <button class="close-btn close-cart-btn" aria-label="Fechar Carrinho">&times;</button>
-        </div>
-
-        <div class="cart-back-container u-text-center u-mb-4 u-hidden">
-          <button id="cart-back-to-list-btn" class="btn-link u-hidden">Voltar para a lista</button>
-        </div>
-
-        <div class="cart-items" id="cart-items-container">
-          <!-- Items injected by JS -->
-        </div>
-
-        <div class="cart-total">
-          <span>Total:</span>
-          <span id="cart-total-value">R$ 0,00</span>
-        </div>
-
-        <div class="u-mb-4">
-          <label for="guest-name" class="u-display-block u-mb-2 u-font-weight-500">Seu Nome:</label>
-          <input type="text" id="guest-name" placeholder="Como devemos agradecer?"
-            class="u-input-text" required />
-          <span id="guest-name-error" class="field-error u-hidden">Por favor, preencha o seu nome.</span>
-        </div>
-
-        <div class="u-mb-4">
-          <label for="guest-message" class="u-display-block u-mb-2 u-font-weight-500">Mensagem (Opcional):</label>
-          <textarea id="guest-message" placeholder="Deixe uma mensagem para os noivos!"
-            class="u-input-text" rows="3" maxlength="500"></textarea>
-          <div id="message-char-count" class="char-count">0 / 500</div>
-        </div>
-
-        <div class="u-mb-4 checkbox-wrapper">
-          <input type="checkbox" id="message-public" checked />
-          <label for="message-public" class="u-font-weight-500">Tornar mensagem pública no site</label>
-        </div>
-
-        <button id="proceed-to-pix-btn" class="btn btn-secondary u-w-full">Finalizar com PIX</button>
-        <button id="proceed-to-mbway-btn" class="btn btn-link u-w-full u-mt-3">Reside em Portugal? Contribua via MB WAY</button>
-      </div>
-
-      <!-- PIX Payment Section -->
-      <div id="pix-view" class="pix-section">
-        <div class="cart-header">
-          <h3 id="pix-title" tabindex="-1">Pagamento via PIX</h3>
-          <button class="close-btn close-cart-btn" aria-label="Fechar Carrinho">&times;</button>
-        </div>
-        <p>Escaneie o QR Code abaixo com o aplicativo do seu banco:</p>
-
-        <div class="qr-code-container">
-          <canvas id="pix-qr-code"></canvas>
-        </div>
-
-        <label for="pix-payload" class="u-mb-2 u-display-block">Ou use o Pix Copia e Cola:</label>
-        <div class="copy-paste-container">
-          <input type="text" id="pix-payload" class="copy-input" readonly value="00020126580014br.gov.bcb.pix..." />
-          <button id="copy-pix-payload-btn" class="btn btn-primary copy-btn">Copiar</button>
-        </div>
-
-        <button id="confirm-transfer-btn" class="btn btn-accent u-w-full u-mt-4">
-          Já fiz a transferência!
-        </button>
-      </div>
-
-      <!-- MB WAY Payment Section -->
-      <!-- MB WAY Payment Section -->
-      <div id="mbway-view" class="pix-section">
-        <div class="cart-header">
-          <h3 id="mbway-title" tabindex="-1">Pagamento via MB WAY</h3>
-          <button class="close-btn close-cart-btn" aria-label="Fechar Carrinho">&times;</button>
-        </div>
-
-        <!-- Card de Checkout Compacto -->
-        <div class="mbway-checkout-card u-mb-4">
-          <div class="checkout-amount-label">Valor a transferir</div>
-          <div id="mbway-eur-checkout-total" class="checkout-amount-value">€ 0,00</div>
-          <div class="checkout-recipient-box">
-            <div>
-              <span class="checkout-recipient-label">Destinatário:</span>
-              <span class="checkout-recipient-value">Marcelo</span>
-            </div>
-            <div class="checkout-recipient-sub">Transferir para o telemóvel do noivo (o contato que você já possui, com final 453)</div>
-          </div>
-        </div>
-
-        <!-- Box de Texto Explicativo Amigável -->
-        <div class="mbway-info-box u-mb-4">
-          <span class="info-box-icon">💡</span>
-          <div class="info-box-text">
-            <p>
-              Seu presente de <strong id="mbway-original-total">R$ 0,00</strong> foi convertido para <strong id="mbway-eur-total">€ 0,00</strong> (taxa fixa de R$ 6,00/€, arredondado para facilitar).
-            </p>
-            <p>
-              Esta contribuição vai somar +<strong id="mbway-points-total">0 pts</strong> <span id="mbway-text-team-info-b3">para o placar</span>!
-            </p>
-          </div>
-        </div>
-
-        <!-- Botão de Confirmação -->
-        <button id="confirm-mbway-transfer-btn" class="btn btn-accent u-w-full u-mt-2 u-mb-4">
-          Já fiz a transferência!
-        </button>
-
-        <!-- Elementos ocultos exigidos pelos testes legado -->
-        <div class="u-hidden">
-          <span id="mbway-summary-rate"></span>
-          <span id="mbway-eur-instruction-total"></span>
-          <span id="mbway-footnote-original"></span>
-          <span id="mbway-footnote-points"></span>
-          <div id="mbway-mixed-breakdown">
-            <span id="mbway-groom-points"></span>
-            <span id="mbway-bride-points"></span>
-          </div>
-        </div>
-
-        <button id="back-to-cart-from-mbway-btn" class="btn btn-link u-w-full u-mt-3">
-          Voltar para o carrinho
-        </button>
-      </div>
-
-      <!-- Success Section -->
-      <div id="success-view" class="pix-section">
-        <div class="cart-header u-justify-center">
-          <h3 id="success-title" class="u-text-primary" tabindex="-1">Muito Obrigado! ❤️</h3>
-        </div>
-        <p class="u-mb-6">
-          Sua contribuição foi registrada e os pontos já foram adicionados ao placar! Se você escreveu uma mensagem pública, ela será exibida no site após a nossa aprovação.
-        </p>
-        <button id="back-to-site-btn" class="btn btn-secondary u-w-full">Voltar para o site</button>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Floating Cart Button -->
-  <button id="floating-cart-btn" class="floating-cart" aria-label="Ver Carrinho">
-    <span class="cart-icon">🎁</span>
-    <span id="floating-cart-badge" class="cart-badge">0</span>
-  </button>
 
   <!-- Groom Gifts Modal -->
   <div id="groom-gifts-modal" class="gifts-modal-overlay" aria-hidden="true">
@@ -519,144 +369,98 @@
             <h4>Sorvete do Mickey no Parque</h4>
             <p class="gift-description">Um picolé clássico e refrescante em formato do Mickey para adoçar nosso dia no parque.</p>
             <div class="gift-price">R$ 50,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Sorvete do Mickey no Parque" data-price="50">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/disney_snacks.png" alt="Lanchinhos Temáticos no Parque" class="gift-image" loading="lazy" />
             <h4>Lanchinhos Temáticos no Parque</h4>
             <p class="gift-description">Para experimentarmos os deliciosos snacks temáticos da Disney, como pretzels e cookies.</p>
             <div class="gift-price">R$ 60,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Lanchinhos Temáticos no Parque" data-price="60">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/disney_pin.png" alt="Pin Colecionável da Disney" class="gift-image" loading="lazy" />
             <h4>Pin Colecionável da Disney</h4>
             <p class="gift-description">O tradicional pin metálico colecionável para guardarmos de recordação dessa viagem mágica.</p>
             <div class="gift-price">R$ 80,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Pin Colecionável da Disney" data-price="80">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/popcorn_bucket.png" alt="Pipoca no Balde Especial" class="gift-image" loading="lazy" />
             <h4>Pipoca no Balde Especial</h4>
             <p class="gift-description">Pipoca quentinha servida em um balde temático colecionável exclusivo do parque.</p>
             <div class="gift-price">R$ 90,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Pipoca no Balde Especial" data-price="90">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/wedding_ears.png" alt="Orelhinhas de Noivos" class="gift-image" loading="lazy" />
             <h4>Orelhinhas de Noivos</h4>
             <p class="gift-description">As clássicas tiaras e bonés de orelhinha personalizados para usarmos durante nossa visita.</p>
             <div class="gift-price">R$ 150,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Orelhinhas de Noivos" data-price="150">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/castle_champagne.png" alt="Taça de Espumante no Castelo" class="gift-image" loading="lazy" />
             <h4>Taça de Espumante no Castelo</h4>
             <p class="gift-description">Um brinde especial com espumante em frente ao lindo Castelo da Bela Adormecida.</p>
             <div class="gift-price">R$ 150,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Taça de Espumante no Castelo" data-price="150">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/walts_dinner.png" alt="Cota de Jantar Elegante no Walt's" class="gift-image" loading="lazy" />
             <h4>Cota de Jantar Elegante no Walt's</h4>
             <p class="gift-description">Jantar requintado na Main Street, inspirado na vida e nas criações de Walt Disney.</p>
             <div class="gift-price">R$ 175,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Cota de Jantar Elegante no Walt's" data-price="175">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/disney_souvenirs.png" alt="Lembranças nas Lojinhas" class="gift-image" loading="lazy" />
             <h4>Lembranças nas Lojinhas</h4>
             <p class="gift-description">Para comprarmos pequenas lembranças mágicas e presentes nas lojinhas do parque.</p>
             <div class="gift-price">R$ 200,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Lembranças nas Lojinhas" data-price="200">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/skyline_bar_marvel.png" alt="Coquetéis no Skyline Bar (Marvel)" class="gift-image" loading="lazy" />
             <h4>Coquetéis no Skyline Bar (Marvel)</h4>
             <p class="gift-description">Bebidas exclusivas e coquetéis no bar tecnológico com vista para Nova York no hotel da Marvel.</p>
             <div class="gift-price">R$ 200,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Coquetéis no Skyline Bar (Marvel)" data-price="200">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/chez_remy_dinner.png" alt="Cota de Jantar no Bistrot Chez Rémy" class="gift-image" loading="lazy" />
             <h4>Cota de Jantar no Bistrot Chez Rémy</h4>
             <p class="gift-description">Jantar temático incrível em tamanho de 'rato' inspirado no filme Ratatouille.</p>
             <div class="gift-price">R$ 200,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Cota de Jantar no Bistrot Chez Rémy" data-price="200">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/romantic_dinner_disney.png" alt="Cota de Jantar Romântico de Despedida" class="gift-image" loading="lazy" />
             <h4>Cota de Jantar Romântico de Despedida</h4>
             <p class="gift-description">Um jantar especial e aconchegante para celebrarmos a nossa última noite na Disney Paris.</p>
             <div class="gift-price">R$ 200,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Cota de Jantar Romântico de Despedida" data-price="200">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/disney_park_ticket.png" alt="Cota de Ingresso do Parque" class="gift-image" loading="lazy" />
             <h4>Cota de Ingresso do Parque</h4>
             <p class="gift-description">Ajuda para garantir o nosso passaporte de entrada para a magia e diversão dos parques.</p>
             <div class="gift-price">R$ 250,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Cota de Ingresso do Parque" data-price="250">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/disney_hotel_breakfast.png" alt="Café da Manhã no Hotel Disney" class="gift-image" loading="lazy" />
             <h4>Café da Manhã no Hotel Disney</h4>
             <p class="gift-description">Um banquete de café da manhã completo no hotel com a presença de personagens queridos.</p>
             <div class="gift-price">R$ 250,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Café da Manhã no Hotel Disney" data-price="250">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/premier_access.png" alt="Premier Access (Fura-Filas)" class="gift-image" loading="lazy" />
             <h4>Premier Access (Fura-Filas)</h4>
             <p class="gift-description">Passe rápido que nos poupa tempo nas filas das atrações mais concorridas dos parques.</p>
             <div class="gift-price">R$ 300,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Premier Access (Fura-Filas)" data-price="300">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/disney_hotel_stay.png" alt="Cota de Diária em Hotel da Disney" class="gift-image" loading="lazy" />
             <h4>Cota de Diária em Hotel da Disney</h4>
             <p class="gift-description">Ajuda para nos hospedarmos dentro do complexo Disney, vivenciando a magia 24 horas por dia.</p>
             <div class="gift-price">R$ 300,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Cota de Diária em Hotel da Disney" data-price="300">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/disney_photopass.png" alt="Disney PhotoPass+ (Fotos ilimitadas)" class="gift-image" loading="lazy" />
             <h4>Disney PhotoPass+ (Fotos ilimitadas)</h4>
             <p class="gift-description">Acesso a todas as fotos profissionais de alta qualidade tiradas por fotógrafos oficiais do parque.</p>
             <div class="gift-price">R$ 350,00</div>
-            <button class="btn btn-primary btn-sm add-to-cart-btn"
-              data-list="Groom" data-item="Disney PhotoPass+ (Fotos ilimitadas)" data-price="350">Adicionar</button>
-          </div>
-          <div class="gift-item custom-contribution-item">
-            <h4>Contribuição Livre</h4>
-            <p class="gift-description">Escolha o valor com o qual deseja contribuir para a nossa lua de mel dos sonhos.</p>
-            <div class="gift-custom-price-wrapper">
-              <label for="gift-custom-price-groom" class="u-sr-only">Valor da contribuição livre para o Noivo</label>
-              <input type="number" id="gift-custom-price-groom" class="u-input-text gift-custom-price-input" min="1" max="5000" placeholder="Valor (R$)" data-list="Groom" />
-              <span class="gift-custom-error field-error u-hidden">Por favor, insira um valor inteiro válido entre R$ 1 e R$ 5.000.</span>
-            </div>
-            <button class="btn btn-primary btn-sm add-custom-to-cart-btn"
-              data-list="Groom" data-item="Contribuição Livre">Adicionar</button>
           </div>
         </div>
-      </div>
-      <div class="gifts-modal-footer u-hidden">
-        <button class="btn btn-accent view-cart-modal-btn">Ver Carrinho (<span class="modal-cart-count">0</span>)</button>
       </div>
     </dialog>
   </div>
@@ -675,96 +479,62 @@
             <h4>Gelatos na Fenochio, em Nice</h4>
             <p class="gift-description">Deliciosos sorvetes artesanais na famosa sorveteria Fenochio, no coração da parte antiga de Nice.</p>
             <div class="gift-price">R$ 50,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Gelatos na Fenochio, em Nice" data-price="50">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/rose_wine.png" alt="Taça de Vinho Rosé" class="gift-image" loading="lazy" />
             <h4>Taça de Vinho Rosé</h4>
             <p class="gift-description">Uma refrescante taça do clássico vinho rosé da Provence em um café charmoso à beira-mar.</p>
             <div class="gift-price">R$ 60,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Taça de Vinho Rosé" data-price="60">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/picasso_museum.png" alt="Ingresso Museu Picasso" class="gift-image" loading="lazy" />
             <h4>Ingresso Museu Picasso</h4>
             <p class="gift-description">Visita cultural ao castelo histórico em Antibes que abriga obras icônicas de Pablo Picasso.</p>
             <div class="gift-price">R$ 80,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Ingresso Museu Picasso" data-price="80">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/exotic_garden_eze.png" alt="Ingresso do Jardim Exotico, em Eze" class="gift-image" loading="lazy" />
             <h4>Ingresso do Jardim Exotico, em Eze</h4>
             <p class="gift-description">Visita ao incrível jardim botânico no topo da vila medieval de Eze, com vista deslumbrante da Riviera.</p>
             <div class="gift-price">R$ 90,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Ingresso do Jardim Exotico, em Eze" data-price="90">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/boat_trip.png" alt="Passeio de Barco" class="gift-image" loading="lazy" />
             <h4>Passeio de Barco</h4>
             <p class="gift-description">Um maravilhoso passeio de barco para navegarmos pelas águas azuis cristalinas da Riviera Francesa.</p>
             <div class="gift-price">R$ 150,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Passeio de Barco" data-price="150">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/breakfast_cafe_de_paris.png" alt="Café da manhã no Café de Paris, em Mônaco" class="gift-image" loading="lazy" />
             <h4>Café da manhã no Café de Paris, em Mônaco</h4>
             <p class="gift-description">Um luxuoso café da manhã no icônico e sofisticado Café de Paris, na praça do Cassino de Monte-Carlo.</p>
             <div class="gift-price">R$ 150,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Café da manhã no Café de Paris, em Mônaco" data-price="150">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/saint_tropez_beach_club.png" alt="Cota de Beach Club em Saint-Tropez" class="gift-image" loading="lazy" />
             <h4>Cota de Beach Club em Saint-Tropez</h4>
             <p class="gift-description">Uma tarde relaxante aproveitando a praia e o sol em um clube de praia exclusivo em Saint-Tropez.</p>
             <div class="gift-price">R$ 200,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Cota de Beach Club em Saint-Tropez" data-price="200">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/ferrari_monaco.png" alt="Cota de Tour de Ferrari em Mônaco" class="gift-image" loading="lazy" />
             <h4>Cota de Tour de Ferrari em Mônaco</h4>
             <p class="gift-description">Uma experiência emocionante de pilotar ou andar em uma Ferrari pelas ruas do circuito de Mônaco.</p>
             <div class="gift-price">R$ 250,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Cota de Tour de Ferrari em Mônaco" data-price="250">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/lunch_nice.png" alt="Almoço no Le Méridien, em Nice" class="gift-image" loading="lazy" />
             <h4>Almoço no Le Méridien, em Nice</h4>
             <p class="gift-description">Um almoço delicioso com vista para o mar no restaurante do hotel Le Méridien, na Promenade des Anglais.</p>
             <div class="gift-price">R$ 300,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Almoço no Le Méridien, em Nice" data-price="300">Adicionar</button>
           </div>
           <div class="gift-item">
             <img src="https://ik.imagekit.io/vfxvr8vqa/wedding-site/dinner_le_plongeoir.png" alt="Jantar no Le Plongeoir, em Nice" class="gift-image" loading="lazy" />
             <h4>Jantar no Le Plongeoir, em Nice</h4>
             <p class="gift-description">Um jantar memorável em um restaurante suspenso sobre as rochas e as águas turquesas do Mediterrâneo.</p>
             <div class="gift-price">R$ 350,00</div>
-            <button class="btn btn-secondary btn-sm add-to-cart-btn"
-              data-list="Bride" data-item="Jantar no Le Plongeoir, em Nice" data-price="350">Adicionar</button>
-          </div>
-          <div class="gift-item custom-contribution-item">
-            <h4>Contribuição Livre</h4>
-            <p class="gift-description">Escolha o valor com o qual deseja contribuir para a nossa lua de mel dos sonhos.</p>
-            <div class="gift-custom-price-wrapper">
-              <label for="gift-custom-price-bride" class="u-sr-only">Valor da contribuição livre para a Noiva</label>
-              <input type="number" id="gift-custom-price-bride" class="u-input-text gift-custom-price-input" min="1" max="5000" placeholder="Valor (R$)" data-list="Bride" />
-              <span class="gift-custom-error field-error u-hidden">Por favor, insira um valor inteiro válido entre R$ 1 e R$ 5.000.</span>
-            </div>
-            <button class="btn btn-secondary btn-sm add-custom-to-cart-btn"
-              data-list="Bride" data-item="Contribuição Livre">Adicionar</button>
           </div>
         </div>
-      </div>
-      <div class="gifts-modal-footer u-hidden">
-        <button class="btn btn-accent view-cart-modal-btn">Ver Carrinho (<span class="modal-cart-count">0</span>)</button>
       </div>
     </dialog>
   </div>

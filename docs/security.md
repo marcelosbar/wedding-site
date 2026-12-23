@@ -10,22 +10,21 @@ The project enforces a strict Content Security Policy (configured in `firebase.j
 - **Regression Testing**: A dedicated regression test suite exists in [security.test.js](../tests/security.test.js) to programmatically scan HTML files and verify that no inline styling, inline event handlers, or inline script blocks are present.
 
 ## 2. Firestore Security Rules
-Database access is secured by rules defined in [firestore.rules](../firestore.rules).
-- **Scoreboard Validation**: Enforces a cap of `totalAmount <= 5000` to prevent scoreboard manipulation during the honeymoon competition.
-- **Transactions**: Restricts transaction updates strictly to modifying the `status` field.
-- **Admin Authorization**: Requires `email_verified == true` on the Google Auth token for admin actions.
+The site is in **post-wedding read-only mode**. Database access is secured by rules defined in [firestore.rules](../firestore.rules):
+- **All Writes Disabled**: Every collection (`/config/admins`, `/transactions`, `/scoreboard`, `/publicMessages`) enforces `allow write: if false;` — no client creates, updates, or deletes are permitted.
+- **Admin Authorization**: Reading `/config/admins` and historical `/transactions` requires `email_verified == true` on the Google Auth token and membership in `/config/admins`.
+- **Public Reads**: Only `/scoreboard/totals` and `/publicMessages` are publicly readable.
 - **Integration Testing**: Security rules are validated using Firestore local emulator tests in `tests/integration/`. Run them via:
   ```bash
   pnpm run test:integration
   ```
 
 ## 3. Admin Panel Protection
-- **Location**: The admin interface is at `admin.html`.
+- **Location**: The admin interface is at `admin.html` and operates as a **read-only history viewer** (no approval/rejection actions).
 - **Authentication**: Protected by Firebase Google Sign-In.
-- **Allowlist**: Admin permissions are verified against a whitelist stored in Firestore under `/config/admins`.
+- **Allowlist**: Admin permissions are verified against the allowlist stored in Firestore under `/config/admins`.
 
 ## 4. Cloud Functions & Data Access Restrictions
-The Cloud Functions enforce access boundaries to protect guest privacy:
 - **Transactions Collection**: Restricted to admin-only reads via Firestore rules. Public clients cannot query `/transactions` directly.
 - **Scoreboard Totals**: Public clients read only the pre-aggregated `/scoreboard/totals` document — never raw transaction data.
-- **Public Messages**: Only approved, explicitly public messages are copied to `/publicMessages` by the Cloud Function. Raw guest messages in `/messages` are not publicly readable.
+- **Public Messages**: Only approved, explicitly public messages previously copied to `/publicMessages` are publicly readable.
